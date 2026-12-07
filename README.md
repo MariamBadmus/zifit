@@ -28,7 +28,7 @@ Country ratings (approval, drug import, gene therapy rules, local data expectati
 
 - Directional only. Cut-offs and weights have not yet been validated.
 - Trial counts are entered by hand from ClinicalTrials.gov.
-- The optional eligibility check uses Claude and only runs on the claude.ai-hosted version.
+- The optional AI eligibility check is hidden where it is not available.
 - No patient data is collected.
 
 ## Roadmap
@@ -39,4 +39,4 @@ Country ratings (approval, drug import, gene therapy rules, local data expectati
 
 ## How it was built
 
-Designed by Mariam Badmus (scoring framework, weights, country ratings and method). Code written with Claude.
+Designed by Mariam Badmus (scoring framework, weights, country ratings and method).

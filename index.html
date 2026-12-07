@@ -55,7 +55,7 @@ h2.sec{font-size:clamp(26px,3.4vw,36px);scroll-margin-top:80px}.lead{max-width:7
   <h1>See where a rare disease trial will struggle to recruit, before it starts</h1>
   <p>ZIFIT scores a trial plan from 0 to 100 across five layers: patient pool, site readiness, competition, regulatory and market, and participant burden. It shows which layer drives the risk and what to change first.</p>
   <div class="cta"><a class="p" href="#tool">Try the index</a><a class="g" href="#method">How it works</a></div>
-  <p class="byline">Designed by Mariam Badmus · built with Claude · based on the <a href="https://www.clinicalleader.com/doc/steps-for-representative-enrollment-in-rare-disease-trials-0001">D.A.T.A. framework (Clinical Leader, 2026)</a></p>
+  <p class="byline">Designed by Mariam Badmus · based on the <a href="https://www.clinicalleader.com/doc/steps-for-representative-enrollment-in-rare-disease-trials-0001">D.A.T.A. framework (Clinical Leader, 2026)</a></p>
  </div>
  <div class="stats">
   <div class="stat"><b>80%+</b><span>of trials don't recruit patients on time</span><small>2020 review of trial recruitment</small></div>
@@ -122,7 +122,7 @@ textarea{min-height:120px;resize:vertical}
   <label class="tog"><input type="checkbox" id="xb" checked> Some patients must travel to another country for treatment</label>
   <label class="tog"><input type="checkbox" id="visa"> That travel needs a visa</label>
  </fieldset>
- <fieldset id="eligSet"><legend>Eligibility check with Claude <span class="hint">(optional)</span></legend>
+ <fieldset id="eligSet" hidden><legend>AI eligibility check <span class="hint">(optional)</span></legend>
   <label for="elig">Paste the inclusion and exclusion criteria</label>
   <textarea id="elig" placeholder="e.g. Inclusion: age 18–40; confirmed genetic diagnosis; stable on current treatment for 12 months… Exclusion: prior gene therapy; neutralising antibodies to the vector; eGFR below 60…"></textarea>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn" id="run">Check criteria</button><button type="button" class="btn ghost" id="clr">Clear flags</button></div>
@@ -181,7 +181,7 @@ footer{font-size:13px;color:var(--mute)}
   <div><b>Site readiness</b> <span class="w">20%</span><p>Past trials in the same disease in the planned countries: 10+ scores 20, 3–9 scores 50, 0–2 scores 85. +10 for gene therapy, which needs specialist pharmacy, handling and long-term follow-up.</p></div>
   <div><b>Competition</b> <span class="w">10%</span><p>Trials recruiting the same patients now: 0–1 scores 15, 2–4 scores 50, 5+ scores 85. Weighted lower: with enough patients and a capable site, sponsors can compete on what they offer.</p></div>
   <div><b>Regulatory and market</b> <span class="w">15%</span><p>The highest-risk country in the plan sets the score, because one slow country holds up the whole trial. +20 if a target market usually expects local patient data but that country isn't in the plan.</p></div>
-  <div><b>Participant burden</b> <span class="w">15%</span><p>Heavy schedules (more than 12 visits a year or 5+ years of follow-up) score 85. +15 if patients must cross a border for treatment, +10 if that needs a visa, and up to +15 for restrictive eligibility criteria flagged by Claude.</p></div>
+  <div><b>Participant burden</b> <span class="w">15%</span><p>Heavy schedules (more than 12 visits a year or 5+ years of follow-up) score 85. +15 if patients must cross a border for treatment, +10 if that needs a visa, and up to +15 for restrictive eligibility criteria flagged by the AI check.</p></div>
  </div>
  <p class="lead" style="margin-top:14px">Overall: weighted sum of the five layers. 0–39 lower risk · 40–64 moderate · 65 and above high.</p>
 
@@ -195,11 +195,11 @@ footer{font-size:13px;color:var(--mute)}
   <li>Validation is in progress: rare disease trials from ClinicalTrials.gov that recruited on time, or stopped for poor recruitment, are being scored to check whether the index separates them.</li>
   <li>Trial counts are entered by hand from ClinicalTrials.gov; the page does not fetch them.</li>
   <li>Country ratings cover 15 countries; others are not yet rated. African site and patient data are being added in a later version.</li>
-  <li>No patient data is collected. Criteria pasted into the eligibility check are sent to Claude only when you press the button.</li>
+  <li>No patient data is collected. Criteria pasted into the eligibility check are sent to an AI model only when you press the button.</li>
  </ul>
  <h2 class="sec" id="roadmap" style="margin-top:44px">Roadmap</h2>
  <div class="meth">
-  <div><b>Now</b><p>Five-layer index, 15-country lookup, Claude eligibility check, and a method shown in full.</p></div>
+  <div><b>Now</b><p>Five-layer index, 15-country lookup, AI eligibility check, and a method shown in full.</p></div>
   <div><b>Next: validation</b><p>Score completed rare disease trials from ClinicalTrials.gov, some that recruited on time and some stopped for poor recruitment, and publish how well the index separates them.</p></div>
   <div><b>Then: live trial data</b><p>Pull competing trials and site history automatically instead of entering counts by hand.</p></div>
   <div><b>Later: African site data</b><p>Map trial-ready hospitals and patient groups in Africa, starting with Nigeria and sickle cell disease, so planners can see sites that today's tools leave out. Hospital-level information only, never patient records.</p></div>
@@ -220,7 +220,7 @@ footer{font-size:13px;color:var(--mute)}
  <div>
   <h2 class="sec">About</h2>
   <p class="lead">ZIFIT is built by Mariam Badmus, a clinical study specialist working on global Phase II–IV rare disease trials, with a pharmacy degree (B.Pharm) and a Master of Translational Medicine from UC Berkeley. The scoring comes from day-to-day trial operations: patients who travel across borders to reach the one site that can treat them, gene therapies that only specialist centres can give, and country rules that decide when a trial can open.</p>
-  <p class="lead">ZIFIT is part of Zonra, a clinical trial feasibility project for rare disease, supported by a Mastercard Foundation grant. The tool's design and scoring are Mariam's; its code was written with Claude.</p>
+  <p class="lead">ZIFIT is part of Zonra, a clinical trial feasibility project for rare disease, supported by a Mastercard Foundation grant.</p>
  </div>
  <div class="card" id="contact">
   <h3>Feedback welcome</h3>
@@ -298,19 +298,19 @@ $("f").addEventListener("input",render);$("f").addEventListener("change",render)
 $("f").addEventListener("submit",e=>e.preventDefault());
 render();
 
-// Eligibility check with Claude
+// AI eligibility check
 let sample=null;
 const msg=$("eligMsg"),runB=$("run");
-runB.disabled=true;msg.textContent="Connecting to Claude…";
-(window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;
- if(!s){msg.textContent="The Claude check isn't available in this view. The index works without it.";return}
- runB.disabled=false;msg.textContent="Claude reads the criteria and flags the ones most likely to slow enrolment.";
-}).catch(()=>{msg.textContent="The Claude check isn't available in this view."});
+runB.disabled=true;msg.textContent="Connecting…";
+(window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;$("eligSet").hidden=!s;
+ if(!s){$("eligSet").hidden=true;return}
+ runB.disabled=false;msg.textContent="The AI reads the criteria and flags the ones most likely to slow enrolment.";
+}).catch(()=>{$("eligSet").hidden=true});
 
 runB.addEventListener("click",async()=>{
  const t=$("elig").value.trim();if(!sample)return;
  if(t.length<20){msg.textContent="Paste the criteria first (at least a few lines).";return}
- runB.disabled=true;msg.textContent="Claude is reading the criteria…";$("flags").innerHTML="";
+ runB.disabled=true;msg.textContent="Reading the criteria…";$("flags").innerHTML="";
  const prompt=`You are reviewing eligibility criteria for a rare disease clinical trial (${$("dis").value||"rare disease"}; population: ${$("age").selectedOptions[0].text}; therapy: ${$("mod").selectedOptions[0].text}).
 Identify up to 5 criteria most likely to reduce enrolment without a clear safety or scientific reason, such as narrow age ranges, unusual lab thresholds, exclusions that remove common comorbidities, or demands that are hard for patients in some countries.
 Only flag what is in the text. If nothing is restrictive, return an empty list.
@@ -322,9 +322,9 @@ Criteria:
   const F=Array.isArray(r&&r.flags)?r.flags.slice(0,5):[];
   eligFlags=F.length;
   $("flags").innerHTML=F.length?F.map(f=>`<div class="flag"><b>${esc(f.criterion||"")}</b><br>${esc(f.issue||"")}<br><i>Try:</i> ${esc(f.suggestion||"")}</div>`).join(""):"";
-  msg.textContent=F.length?`${F.length} criteri${F.length===1?"on":"a"} flagged and added to participant burden. Claude can be wrong: review each one.`:"No restrictive criteria flagged.";
+  msg.textContent=F.length?`${F.length} criteri${F.length===1?"on":"a"} flagged and added to participant burden. AI can be wrong: review each one.`:"No restrictive criteria flagged.";
   render();
- }catch(e){msg.textContent=e&&e.code==="rate_limited"?"Too many checks just now; try again in a minute.":e&&e.code==="not_granted"?"Claude access wasn't granted for this page.":"The check didn't complete. Try again."}
+ }catch(e){msg.textContent=e&&e.code==="rate_limited"?"Too many checks just now; try again in a minute.":e&&e.code==="not_granted"?"AI access wasn't granted for this page.":"The check didn't complete. Try again."}
  runB.disabled=false;
 });
 $("clr").addEventListener("click",()=>{eligFlags=0;$("flags").innerHTML="";msg.textContent=sample?"Flags cleared.":msg.textContent;render()});
