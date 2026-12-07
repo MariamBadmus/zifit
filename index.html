@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZIFIT Enrolment Risk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, exact, calm — a feasibility readout a clinical-ops lead would trust.
+   IDEA: a lab poster / study feasibility sheet: inputs on the left, the index printed large on the right.
+   PICTURE: the live Enrolment Risk Index dial plus five layer bars sharing one 0–100 scale.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the result; Red Hat Display + Red Hat Text.
+   LAYOUT: title band, then calculator (form | result), then method, regulatory table, limits. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#4a5878,#a5b0cc);--line:light-dark(#d9dfec,#24315a);--band:#0b1f4b;--acc:#e0115f;--lo:light-dark(#1f8a5b,#4fd1a0);--mid:light-dark(#b07a00,#f2c14e);--hi:light-dark(#c0124f,#ff6b9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scroll{overflow-x:auto}
+h2.sec{font-size:clamp(26px,3.4vw,36px);scroll-margin-top:80px}.lead{max-width:70ch;color:var(--mute)}[id]{scroll-margin-top:72px}
+@media(max-width:600px){table{font-size:13px}}
+</style></head><body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;border-bottom:1px solid #1d3270}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Red Hat Display";font-weight:700;font-size:20px;text-decoration:none;color:#fff}.logo i{color:var(--acc);font-style:normal}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:#cfd6ea;text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.nav nav a:hover{background:#1d3270;color:#fff}
+@media(max-width:700px){.nav nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav nav a{flex:none}}
+.top{background:var(--band);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.top p{max-width:62ch;color:#cfd6ea;margin:14px 0 0;font-size:17px}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta a{min-height:46px;display:inline-flex;align-items:center;padding:10px 20px;border-radius:10px;font-weight:600;text-decoration:none}
+.cta a.p{background:var(--acc);color:#fff}.cta a.g{border:1px solid #4a5f9a;color:#fff}
+.stats{display:grid;gap:12px}
+.stat{background:#13285e;border-radius:14px;padding:16px 18px}
+.stat b{font-family:"Red Hat Display";font-size:clamp(30px,4vw,40px);color:#fff;display:block;line-height:1.05}
+.stat span{color:#cfd6ea;font-size:15px}.stat small{display:block;color:#8f9cc4;font-size:13px;margin-top:4px}
+.byline{font-size:14px;color:#aab4d4;margin-top:16px}
+</style>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top">ZIFIT<i>.</i></a>
+ <nav aria-label="Sections"><a href="#tool">Try the index</a><a href="#method">How it works</a><a href="#countries">Countries</a><a href="#roadmap">Roadmap</a><a href="#about">About</a></nav>
+</div></header>
+<section class="top band" id="top"><div class="wrap hero">
+ <div>
+  <span class="tag">Prototype · in development</span>
+  <h1>See where a rare disease trial will struggle to recruit, before it starts</h1>
+  <p>ZIFIT scores a trial plan from 0 to 100 across five layers: patient pool, site readiness, competition, regulatory and market, and participant burden. It shows which layer drives the risk and what to change first.</p>
+  <div class="cta"><a class="p" href="#tool">Try the index</a><a class="g" href="#method">How it works</a></div>
+  <p class="byline">Designed by Mariam Badmus · built with Claude · based on the <a href="https://www.clinicalleader.com/doc/steps-for-representative-enrollment-in-rare-disease-trials-0001">D.A.T.A. framework (Clinical Leader, 2026)</a></p>
+ </div>
+ <div class="stats">
+  <div class="stat"><b>80%+</b><span>of trials don't recruit patients on time</span><small>2020 review of trial recruitment</small></div>
+  <div class="stat"><b>55%</b><span>of stopped trials stop because too few patients enrolled</span><small>2020 review of trial recruitment</small></div>
+  <div class="stat"><b>19% · 1.1%</b><span>Africa's share of the world's people, and of trials started in 2023</span><small>World Economic Forum / Access to Medicine Foundation, WHO data</small></div>
+ </div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-family:"Red Hat Display";font-weight:700;font-size:18px;margin-bottom:10px;padding:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+input[type=number],input[type=text],select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;cursor:pointer}
+.chip input:checked+span{background:var(--band);color:#fff;border-color:var(--band)}
+.chip input:focus-visible+span{outline:3px solid var(--acc)}
+.tog{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;font-weight:500}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+.link{font-size:13px;color:var(--mute)}
+.btn{min-height:44px;padding:9px 18px;border-radius:9px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:progress}
+</style>
+<main class="band" id="tool"><div class="wrap"><h2 class="sec" style="margin-bottom:6px">Try the index</h2><p class="lead" style="margin:0 0 18px">Enter a trial plan. Every score shows its reason, so you can challenge it.</p></div><div class="wrap calc">
+<form class="panel" id="f" autocomplete="off">
+ <p class="hint" style="margin-top:0">Pre-filled with sample inputs for an illustrative AAV gene therapy trial. Change anything; the index updates as you type.</p>
+ <fieldset><legend>Patient pool</legend>
+  <div class="grid2">
+   <div><label for="dis">Disease or condition</label><input type="text" id="dis" value="Mucopolysaccharidosis type I"></div>
+   <div><label for="age">Population</label><select id="age"><option value="adult">Adults</option><option value="both">Adults and children</option><option value="child">Children only</option></select></div>
+   <div><label for="diag">Diagnosed patients in planned countries</label><input type="number" id="diag" min="1" value="3000"></div>
+   <div><label for="tgt">Target enrolment</label><input type="number" id="tgt" min="1" value="60"></div>
+  </div>
+  <label class="tog"><input type="checkbox" id="underdx"> Fewer than half of patients are diagnosed</label>
+ </fieldset>
+ <fieldset><legend>Sites</legend>
+  <div class="grid2">
+   <div><label for="mod">Therapy type</label><select id="mod"><option value="gene">Gene therapy</option><option value="ert">Enzyme replacement</option><option value="small">Small molecule</option><option value="repurp">Repurposed approved drug</option><option value="other">Other biologic</option></select></div>
+   <div><label for="past">Past trials in this disease, planned countries</label><input type="number" id="past" min="0" value="6"><a class="link" id="lnkPast" href="#">Count them on ClinicalTrials.gov</a></div>
+  </div>
+ </fieldset>
+ <fieldset><legend>Competition</legend>
+  <label for="comp">Trials currently recruiting for the same disease</label><input type="number" id="comp" min="0" value="3">
+  <a class="link" id="lnkComp" href="#">Check recruiting trials on ClinicalTrials.gov</a>
+ </fieldset>
+ <fieldset><legend>Regulatory and market</legend>
+  <label>Countries in the trial plan</label><div class="chips" id="cPlan"></div>
+  <label style="margin-top:12px">Target markets for approval</label><div class="chips" id="cMkt"></div>
+ </fieldset>
+ <fieldset><legend>Participant burden</legend>
+  <div class="grid2">
+   <div><label for="vis">Visits per year</label><input type="number" id="vis" min="0" value="10"></div>
+   <div><label for="fu">Years of follow-up</label><input type="number" id="fu" min="0" value="5"></div>
+  </div>
+  <label class="tog"><input type="checkbox" id="xb" checked> Some patients must travel to another country for treatment</label>
+  <label class="tog"><input type="checkbox" id="visa"> That travel needs a visa</label>
+ </fieldset>
+ <fieldset id="eligSet"><legend>Eligibility check with Claude <span class="hint">(optional)</span></legend>
+  <label for="elig">Paste the inclusion and exclusion criteria</label>
+  <textarea id="elig" placeholder="e.g. Inclusion: age 18–40; confirmed genetic diagnosis; stable on current treatment for 12 months… Exclusion: prior gene therapy; neutralising antibodies to the vector; eGFR below 60…"></textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn" id="run">Check criteria</button><button type="button" class="btn ghost" id="clr">Clear flags</button></div>
+  <p class="hint" id="eligMsg" aria-live="polite"></p>
+  <div id="flags"></div>
+ </fieldset>
+</form>
+
+<style>
+.res{position:sticky;top:16px}
+@media(max-width:900px){.res{position:static}}
+.score{display:flex;gap:18px;align-items:center}
+.dial{width:150px;height:150px;flex:none}
+.big{font-family:"Red Hat Display";font-size:clamp(44px,7vw,64px);font-weight:700;line-height:1}
+.bandlbl{display:inline-block;margin-top:6px;font-weight:700;font-size:15px;padding:3px 12px;border-radius:99px;color:#fff}
+.rows{margin-top:20px;display:grid;gap:12px}
+.row .h{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.row .h span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.why{font-size:13px;color:var(--mute);margin-top:3px}
+.drv{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.drv h3{font-size:18px;margin-bottom:8px}.drv ul{margin:0;padding-left:20px}.drv li{margin-bottom:8px}
+.flag{border-left:3px solid var(--acc);padding:6px 10px;margin-top:8px;background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
+</style>
+<section class="panel res" aria-live="polite">
+ <h2 style="font-size:20px">Enrolment Risk Index</h2>
+ <div class="score" style="margin-top:12px">
+  <svg class="dial" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/></svg>
+  <div><div class="big" id="tot">–</div><div class="hint">out of 100 · higher = more risk</div><span class="bandlbl" id="bnd">–</span></div>
+ </div>
+ <div class="rows" id="rows"></div>
+ <div class="drv"><h3>What to act on first</h3><ul id="drv"></ul></div>
+</section>
+</div></main>
+
+<style>
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.meth div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.meth b{font-family:"Red Hat Display";font-size:17px}.meth .w{color:var(--acc);font-weight:700}
+.meth p{font-size:14px;margin:6px 0 0}
+h2.sec{font-size:clamp(26px,3.4vw,36px)}
+.lead{max-width:70ch;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--band);color:#fff;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.S{color:var(--lo);font-weight:600}.M{color:var(--mid);font-weight:600}.C{color:var(--hi);font-weight:600}
+.lim li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mute)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2 class="sec" id="method">How the index is built</h2>
+ <p class="lead">Five layers, each scored 0–100 from inputs a clinical operations team already has, then weighted by how much each one decides whether a rare disease trial recruits on time.</p>
+ <div class="meth">
+  <div><b>Patient pool</b> <span class="w">40%</span><p>Share of all diagnosed patients the trial needs: under 1% scores 20, 1–5% scores 50, over 5% scores 85. +10 for paediatric-only, +10 if most patients are undiagnosed. If the patients aren't there, nothing else rescues the trial.</p></div>
+  <div><b>Site readiness</b> <span class="w">20%</span><p>Past trials in the same disease in the planned countries: 10+ scores 20, 3–9 scores 50, 0–2 scores 85. +10 for gene therapy, which needs specialist pharmacy, handling and long-term follow-up.</p></div>
+  <div><b>Competition</b> <span class="w">10%</span><p>Trials recruiting the same patients now: 0–1 scores 15, 2–4 scores 50, 5+ scores 85. Weighted lower: with enough patients and a capable site, sponsors can compete on what they offer.</p></div>
+  <div><b>Regulatory and market</b> <span class="w">15%</span><p>The highest-risk country in the plan sets the score, because one slow country holds up the whole trial. +20 if a target market usually expects local patient data but that country isn't in the plan.</p></div>
+  <div><b>Participant burden</b> <span class="w">15%</span><p>Heavy schedules (more than 12 visits a year or 5+ years of follow-up) score 85. +15 if patients must cross a border for treatment, +10 if that needs a visa, and up to +15 for restrictive eligibility criteria flagged by Claude.</p></div>
+ </div>
+ <p class="lead" style="margin-top:14px">Overall: weighted sum of the five layers. 0–39 lower risk · 40–64 moderate · 65 and above high.</p>
+
+ <h2 class="sec" id="countries" style="margin-top:40px">Country lookup</h2>
+ <p class="lead">Each country is rated Simple (20), Moderate (50) or Complex (85) on approval, drug import and gene therapy rules, and averaged. Ratings marked “public sources” are drafts from published regulator and legal guidance (December 2026) and are being verified.</p>
+ <div class="scroll"><table><thead><tr><th>Country</th><th>Approval</th><th>Drug import</th><th>Gene therapy rules</th><th>Local data expected</th><th>Score</th><th>Rated from</th></tr></thead><tbody id="regT"></tbody></table></div>
+
+ <h2 class="sec" style="margin-top:40px">Limits of this prototype</h2>
+ <ul class="lead lim">
+  <li>Directional only: a planning aid, not a prediction. Cut-offs and weights reflect clinical operations experience and will be tested against completed trials.</li>
+  <li>Validation is in progress: rare disease trials from ClinicalTrials.gov that recruited on time, or stopped for poor recruitment, are being scored to check whether the index separates them.</li>
+  <li>Trial counts are entered by hand from ClinicalTrials.gov; the page does not fetch them.</li>
+  <li>Country ratings cover 15 countries; others are not yet rated. African site and patient data are being added in a later version.</li>
+  <li>No patient data is collected. Criteria pasted into the eligibility check are sent to Claude only when you press the button.</li>
+ </ul>
+ <h2 class="sec" id="roadmap" style="margin-top:44px">Roadmap</h2>
+ <div class="meth">
+  <div><b>Now</b><p>Five-layer index, 15-country lookup, Claude eligibility check, and a method shown in full.</p></div>
+  <div><b>Next: validation</b><p>Score completed rare disease trials from ClinicalTrials.gov, some that recruited on time and some stopped for poor recruitment, and publish how well the index separates them.</p></div>
+  <div><b>Then: live trial data</b><p>Pull competing trials and site history automatically instead of entering counts by hand.</p></div>
+  <div><b>Later: African site data</b><p>Map trial-ready hospitals and patient groups in Africa, starting with Nigeria and sickle cell disease, so planners can see sites that today's tools leave out. Hospital-level information only, never patient records.</p></div>
+ </div>
+</div></section>
+
+<style>
+.about{background:var(--band);color:#fff}
+.about .lead{color:#cfd6ea}.about h2{color:#fff}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:start}
+@media(max-width:800px){.ab{grid-template-columns:minmax(0,1fr)}}
+.card{background:#13285e;border-radius:14px;padding:20px}
+.card h3{font-size:18px;margin-bottom:8px}.card p{margin:0 0 10px;color:#cfd6ea;font-size:15px}
+.card a{color:#fff}
+.mail{font-family:"Red Hat Display";font-size:22px;font-weight:700;word-break:break-all}
+</style>
+<section class="band about" id="about"><div class="wrap ab">
+ <div>
+  <h2 class="sec">About</h2>
+  <p class="lead">ZIFIT is built by Mariam Badmus, a clinical study specialist working on global Phase II–IV rare disease trials, with a pharmacy degree (B.Pharm) and a Master of Translational Medicine from UC Berkeley. The scoring comes from day-to-day trial operations: patients who travel across borders to reach the one site that can treat them, gene therapies that only specialist centres can give, and country rules that decide when a trial can open.</p>
+  <p class="lead">ZIFIT is part of Zonra, a clinical trial feasibility project for rare disease, supported by a Mastercard Foundation grant. The tool's design and scoring are Mariam's; its code was written with Claude.</p>
+ </div>
+ <div class="card" id="contact">
+  <h3>Feedback welcome</h3>
+  <p>Have a trial to test the index on, or a view on the scoring? Find Mariam Badmus on LinkedIn.</p>
+  <p>Further reading: <a href="https://www.clinicalleader.com/doc/steps-for-representative-enrollment-in-rare-disease-trials-0001">4 Steps for Representative Enrollment in Rare Disease Trials</a></p>
+ </div>
+</div></section>
+
+<section class="band" style="padding-block:24px"><div class="wrap">
+ <footer>© 2026 Zonra · ZIFIT is a planning aid, not medical, regulatory or investment advice. Sources for figures: World Economic Forum and Access to Medicine Foundation (WHO data); 2020 review of trial recruitment.</footer>
+</div></section>
+
+<script>
+{
+const R={"United States":["Moderate","Moderate","Moderate","No",1],"United Kingdom":["Moderate","Moderate","Moderate","No",1],"Germany":["Moderate","Moderate","Moderate","No",1],"France":["Moderate","Moderate","Moderate","Yes",1],"Spain":["Moderate","Simple","Moderate","No",0],"Italy":["Moderate","Simple","Moderate","No",0],"Netherlands":["Moderate","Simple","Complex","No",0],"Turkey":["Moderate","Moderate","Moderate","No",0],"Albania":["Moderate","Moderate","Moderate","No",0],"Brazil":["Complex","Complex","Complex","No",0],"Canada":["Simple","Simple","Moderate","No",0],"Australia":["Simple","Simple","Complex","No",0],"Japan":["Moderate","Moderate","Complex","Yes",0],"China":["Moderate","Complex","Complex","Yes",0],"South Korea":["Moderate","Moderate","Moderate","Yes",0]};
+const PTS={Simple:20,Moderate:50,Complex:85};
+const C=Object.keys(R);
+const cs=c=>Math.round((PTS[R[c][0]]+PTS[R[c][1]]+PTS[R[c][2]])/3);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const planDef=["United States","United Kingdom","Germany","Turkey","Albania"],mktDef=["United States","United Kingdom","Germany","Japan"];
+const chips=(el,name,def)=>{el.innerHTML=C.map((c,i)=>`<label class="chip"><input type="checkbox" name="${name}" value="${esc(c)}"${def.includes(c)?" checked":""}><span>${esc(c)}</span></label>`).join("")};
+chips($("cPlan"),"plan",planDef);chips($("cMkt"),"mkt",mktDef);
+$("regT").innerHTML=C.map(c=>{const r=R[c];return `<tr><td>${esc(c)}</td>${[0,1,2].map(k=>`<td class="${r[k][0]}">${r[k]}</td>`).join("")}<td>${r[3]}</td><td class="n">${cs(c)}</td><td>${r[4]?"Mariam's ratings":"Public sources (draft)"}</td></tr>`}).join("");
+
+let eligFlags=0;
+const band=v=>v<40?["Lower risk","var(--lo)"]:v<65?["Moderate risk","var(--mid)"]:["High risk","var(--hi)"];
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:null};
+const checked=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
+const cap=v=>Math.min(100,v);
+
+function score(){
+ const L=[];
+ // Patient pool
+ {const d=num("diag"),t=num("tgt");let s=50,w;
+  if(d&&t){const r=t/d;s=r<.01?20:r<=.05?50:85;w=`Needs ${(r*100).toFixed(r<.01?2:1)}% of diagnosed patients`}else w="Enter diagnosed patients and target";
+  const age=$("age").value;if(age==="child"){s+=10;w+="; children only"}
+  if($("underdx").checked){s+=10;w+="; most patients undiagnosed"}
+  L.push({k:"Patient pool",w:.40,s:cap(s),why:w,fix:"Set targets from registry and real-world data on where diagnosed patients are (Defensible Baselines), and widen to countries where they cluster."})}
+ // Sites
+ {const p=num("past");let s,w;
+  if(p===null){s=50;w="Enter past trial count"}else{s=p>=10?20:p>=3?50:85;w=`${p} past trial${p===1?"":"s"} in planned countries`}
+  if($("mod").value==="gene"){s+=10;w+="; gene therapy needs specialist sites"}
+  L.push({k:"Site readiness",w:.20,s:cap(s),why:w,fix:"Pair experienced treatment hubs with referring community specialists (Adaptive Networks) instead of adding inexperienced full sites."})}
+ // Competition
+ {const c=num("comp");let s,w;
+  if(c===null){s=50;w="Enter recruiting trial count"}else{s=c<=1?15:c<=4?50:85;w=`${c} trial${c===1?"":"s"} recruiting the same patients`}
+  L.push({k:"Competition",w:.10,s,why:w,fix:"Map where competing trials recruit and favour regions or sites where the patient pool is less contested."})}
+ // Regulatory
+ {const plan=checked("plan"),mkt=checked("mkt");let s,w;
+  if(!plan.length){s=50;w="Pick the countries in the plan"}else{const top=plan.reduce((a,c)=>cs(c)>cs(a)?c:a);s=cs(top);w=plan.every(c=>cs(c)===s)?`All planned countries score ${s}`:`Highest-risk country: ${top} (${s})`}
+  const miss=mkt.filter(m=>R[m][3]==="Yes"&&!plan.includes(m));
+  if(miss.length){s+=20;w+=`; ${miss.join(", ")} usually expect${miss.length===1?"s":""} local data but ${miss.length===1?"is":"are"} not in the plan`}
+  L.push({k:"Regulatory and market",w:.15,s:cap(s),why:w,fix:miss.length?`Add sites in ${miss.join(", ")} or plan a bridging study, so the evidence will be accepted there.`:"Start approvals early in the slowest country, or swap it for a faster country with a similar patient pool."})}
+ // Burden
+ {const v=num("vis")||0,f=num("fu")||0;let s=v>12||f>=5?85:v>=7||f>=2?50:20;let w=`${v} visits a year, ${f} year${f===1?"":"s"} of follow-up`;
+  if($("xb").checked){s+=15;w+="; cross-border travel"}
+  if($("xb").checked&&$("visa").checked){s+=10;w+="; visa needed"}
+  if(eligFlags){const e=Math.min(15,eligFlags*5);s+=e;w+=`; ${eligFlags} restrictive criteri${eligFlags===1?"on":"a"} flagged`}
+  L.push({k:"Participant burden",w:.15,s:cap(s),why:w,fix:"Move routine follow-up to remote visits and home nursing, and fund travel early (Technology-enabled retention); involve patient groups in the schedule."})}
+ return L;
+}
+
+function render(){
+ const L=score(),tot=Math.round(L.reduce((a,l)=>a+l.s*l.w,0)),[bl,bc]=band(tot);
+ $("tot").textContent=tot;$("bnd").textContent=bl;$("bnd").style.background=bc;
+ $("arc").style.strokeDashoffset=(314.16*(1-tot/100)).toFixed(1);$("arc").style.stroke=bc;
+ $("rows").innerHTML=L.map(l=>{const c=band(l.s)[1];return `<div class="row"><div class="h"><span>${esc(l.k)} · ${Math.round(l.w*100)}%</span><span>${l.s}</span></div><div class="bar"><i style="width:${l.s}%;background:${c}"></i></div><div class="why">${esc(l.why)}</div></div>`}).join("");
+ const top=[...L].sort((a,b)=>b.s*b.w-a.s*a.w).slice(0,2);
+ $("drv").innerHTML=top.map(l=>`<li><b>${esc(l.k)}</b>: ${esc(l.fix)}</li>`).join("");
+ const q=encodeURIComponent($("dis").value.trim()||"rare disease");
+ $("lnkPast").href=`https://clinicaltrials.gov/search?cond=${q}`;$("lnkComp").href=`https://clinicaltrials.gov/search?cond=${q}&aggFilters=status:rec`;
+}
+$("f").addEventListener("input",render);$("f").addEventListener("change",render);
+$("f").addEventListener("submit",e=>e.preventDefault());
+render();
+
+// Eligibility check with Claude
+let sample=null;
+const msg=$("eligMsg"),runB=$("run");
+runB.disabled=true;msg.textContent="Connecting to Claude…";
+(window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;
+ if(!s){msg.textContent="The Claude check isn't available in this view. The index works without it.";return}
+ runB.disabled=false;msg.textContent="Claude reads the criteria and flags the ones most likely to slow enrolment.";
+}).catch(()=>{msg.textContent="The Claude check isn't available in this view."});
+
+runB.addEventListener("click",async()=>{
+ const t=$("elig").value.trim();if(!sample)return;
+ if(t.length<20){msg.textContent="Paste the criteria first (at least a few lines).";return}
+ runB.disabled=true;msg.textContent="Claude is reading the criteria…";$("flags").innerHTML="";
+ const prompt=`You are reviewing eligibility criteria for a rare disease clinical trial (${$("dis").value||"rare disease"}; population: ${$("age").selectedOptions[0].text}; therapy: ${$("mod").selectedOptions[0].text}).
+Identify up to 5 criteria most likely to reduce enrolment without a clear safety or scientific reason, such as narrow age ranges, unusual lab thresholds, exclusions that remove common comorbidities, or demands that are hard for patients in some countries.
+Only flag what is in the text. If nothing is restrictive, return an empty list.
+Return JSON only: {"flags":[{"criterion":"short quote or paraphrase","issue":"why it limits enrolment, one sentence","suggestion":"a practical alternative, one sentence"}]}
+Criteria:
+"""${t.slice(0,6000)}"""`;
+ try{
+  const r=await sample.json(prompt,{modelTier:"default"});
+  const F=Array.isArray(r&&r.flags)?r.flags.slice(0,5):[];
+  eligFlags=F.length;
+  $("flags").innerHTML=F.length?F.map(f=>`<div class="flag"><b>${esc(f.criterion||"")}</b><br>${esc(f.issue||"")}<br><i>Try:</i> ${esc(f.suggestion||"")}</div>`).join(""):"";
+  msg.textContent=F.length?`${F.length} criteri${F.length===1?"on":"a"} flagged and added to participant burden. Claude can be wrong: review each one.`:"No restrictive criteria flagged.";
+  render();
+ }catch(e){msg.textContent=e&&e.code==="rate_limited"?"Too many checks just now; try again in a minute.":e&&e.code==="not_granted"?"Claude access wasn't granted for this page.":"The check didn't complete. Try again."}
+ runB.disabled=false;
+});
+$("clr").addEventListener("click",()=>{eligFlags=0;$("flags").innerHTML="";msg.textContent=sample?"Flags cleared.":msg.textContent;render()});
+}
+</script>
+</body></html>
